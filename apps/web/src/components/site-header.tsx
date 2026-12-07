@@ -7,13 +7,21 @@ import { Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import { cn, useTheme } from '@x1991/ui';
 import { SITE } from '@/lib/site';
 
+/** The logo: a dial three-quarters of the way round, with the knob where the rollout stops. */
+export function LogoDial({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.6" stroke="var(--x-fg)" strokeOpacity="0.2" strokeWidth="2.4" />
+      <path d="M8 2.4 A5.6 5.6 0 1 1 2.4 8" stroke="var(--x-fg)" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="2.4" cy="8" r="2.4" fill="var(--x-accent)" />
+    </svg>
+  );
+}
+
 export function BrandMark() {
   return (
     <span className="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-md font-semibold tracking-tight text-fg">
-      <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true">
-        <rect width="26" height="16" rx="8" fill="var(--x-fg)" />
-        <circle cx="18" cy="8" r="5" fill="var(--x-accent)" />
-      </svg>
+      <LogoDial size={20} />
       <span>Toggle</span>
     </span>
   );

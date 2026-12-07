@@ -38,9 +38,10 @@ async function loadFont(weight: Weight, text: string): Promise<ArrayBuffer | nul
 function BrandMark() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-      <svg width="52" height="32" viewBox="0 0 26 16">
-        <rect width="26" height="16" rx="8" fill={INK} />
-        <circle cx="18" cy="8" r="5" fill={ACCENT} />
+      <svg width="40" height="40" viewBox="0 0 16 16">
+        <circle cx="8" cy="8" r="5.6" fill="none" stroke={INK} strokeOpacity="0.2" strokeWidth="2.4" />
+        <path d="M8 2.4 A5.6 5.6 0 1 1 2.4 8" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="2.4" cy="8" r="2.4" fill={ACCENT} />
       </svg>
       <div style={{ fontSize: 36, fontWeight: 600, color: INK, letterSpacing: '-0.02em' }}>{SITE.name}</div>
     </div>
