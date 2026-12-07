@@ -14,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unstable_readConfig } from 'wrangler';
+import { submitIndexNow } from './indexnow.mjs';
 import { publicBuildVars } from './public-build-vars.mjs';
 
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,3 +51,8 @@ console.log(`cf:deploy: public build values from wrangler.jsonc (${target}): ${O
 run('building packages', 'npm', ['--prefix', path.resolve(APP_DIR, '..', '..'), 'run', 'build:packages']);
 run('building the worker', process.execPath, [path.join(APP_DIR, 'scripts', 'cf-build.mjs')]);
 run(`deploying to ${target}`, 'npx', ['wrangler', 'deploy', '--env', target, ...wranglerArgs]);
+
+// Tell IndexNow search engines about the pages. Production only, never on a dry run; a failure only logs.
+if (target === 'production' && !wranglerArgs.includes('--dry-run') && typeof targetVars.TOGGLE_APP_URL === 'string') {
+  console.log(`cf:deploy: indexnow: ${await submitIndexNow(targetVars.TOGGLE_APP_URL)}`);
+}
