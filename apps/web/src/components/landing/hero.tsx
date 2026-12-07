@@ -296,7 +296,13 @@ export function Hero() {
               )}
             </button>
           </div>
-          <p className="mt-3 text-sm text-fg-3">Free for one project and up to 10 flags.</p>
+          <p className="mt-3 text-sm text-fg-3">
+            Free for one project and up to 10 flags. Open source,{' '}
+            <a href={SITE.github} target="_blank" rel="noreferrer" className="x-link text-fg-2">
+              code on GitHub
+            </a>
+            .
+          </p>
         </div>
       </div>
 

@@ -7,6 +7,7 @@ export const SITE = {
   company: 'x1991 Labs',
   companyUrl: 'https://x1991labs.com',
   email: 'hello@x1991labs.com',
+  github: 'https://github.com/x1991labs/toggle',
 } as const;
 
 /** The home page title, written for search. Also the default title for pages without their own. */

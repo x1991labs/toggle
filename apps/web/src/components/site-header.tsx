@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import { cn, useTheme } from '@x1991/ui';
+import { SITE } from '@/lib/site';
 
 export function BrandMark() {
   return (
@@ -70,6 +71,14 @@ export function SiteHeader() {
             <span className="sr-only">Theme: {choice}</span>
           </button>
 
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden rounded-[var(--x-radius)] px-3 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:text-fg md:inline-flex"
+          >
+            GitHub
+          </a>
           <Link
             href="/sign-in"
             className="hidden rounded-[var(--x-radius)] px-3 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:text-fg sm:inline-flex"
@@ -109,6 +118,15 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-[var(--x-radius)] px-3 py-2 text-base font-medium text-fg-2"
+            >
+              GitHub
+            </a>
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
               <Link
                 href="/sign-in"
@@ -150,6 +168,7 @@ const FOOTER_COLUMNS = [
       { href: '/docs/sdk-react', label: 'React' },
       { href: '/docs/openfeature', label: 'OpenFeature' },
       { href: '/docs/rest-api', label: 'REST API' },
+      { href: 'https://github.com/x1991labs/toggle', label: 'Source on GitHub', external: true },
     ],
   },
   {
