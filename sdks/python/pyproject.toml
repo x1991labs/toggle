@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toggle-sdk"
+dynamic = ["version"]
+description = "Toggle feature flags for Python servers: local evaluation, identical to the TypeScript engine."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "x1991 Labs" }]
+keywords = ["feature flags", "feature toggles", "feature-flags", "rollouts", "gradual rollout", "kill switch", "local evaluation", "toggle", "experimentation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://toggle.x1991labs.com/docs/sdk-python"
+Documentation = "https://toggle.x1991labs.com/docs/sdk-python"
+Repository = "https://github.com/x1991labs/toggle"
+
+[tool.hatch.version]
+path = "toggle_sdk/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["toggle_sdk", "tests", "scripts", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["toggle_sdk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,50 @@
+{
+  "name": "@x1991/toggle-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/seed.ts",
+    "db:migrate": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/migrate.ts",
+    "env:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-env.ts",
+    "cf:build": "npm --prefix ../.. run build:packages && node scripts/cf-build.mjs",
+    "cf:deploy:production": "node scripts/cf-deploy.mjs production",
+    "cf:deploy:staging": "node scripts/cf-deploy.mjs staging"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.10.10",
+    "@electric-sql/pglite": "^0.6.1",
+    "@radix-ui/react-slider": "^1.6.2",
+    "@x1991/toggle-engine": "*",
+    "@x1991/toggle-sdk": "*",
+    "@x1991/ui": "*",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.88.0",
+    "marked": "^18.3.0",
+    "motion": "^15.0.1",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "posthog-js": "^1.457.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.1.4",
+    "wrangler": "^4.169.0"
+  }
+}

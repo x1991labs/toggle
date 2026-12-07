@@ -1,0 +1,28 @@
+{
+  "name": "toggle",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Toggle — edge-first feature flags and progressive rollouts. An x1991 Labs product.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @x1991/toggle-engine && npm run build -w @x1991/toggle-sdk && npm run build -w @x1991/toggle-cli && npm run build -w @x1991/toggle-mcp",
+    "publish:packages": "npm run build:packages && npm publish -w @x1991/toggle-engine --access public && npm publish -w @x1991/toggle-sdk --access public && npm publish -w @x1991/toggle-cli --access public && npm publish -w @x1991/toggle-mcp --access public",
+    "prepare": "npm run build:packages",
+    "dev": "npm run build:packages && npm run dev -w @x1991/toggle-web",
+    "build": "npm run build:packages && npm run build -w @x1991/toggle-web",
+    "typecheck": "npm run build:packages && npm run typecheck -w @x1991/toggle-engine && npm run typecheck -w @x1991/toggle-sdk && npm run typecheck -w @x1991/toggle-cli && npm run typecheck -w @x1991/toggle-mcp && npm run typecheck -w @x1991/toggle-web && npm run typecheck -w @x1991/status",
+    "test": "npm run build:packages && npm test -w @x1991/toggle-engine && npm test -w @x1991/toggle-sdk && npm test -w @x1991/toggle-cli && npm test -w @x1991/toggle-mcp && npm test -w @x1991/toggle-web",
+    "test:engine": "npm test -w @x1991/toggle-engine",
+    "test:sdk": "npm test -w @x1991/toggle-sdk",
+    "test:cli": "npm test -w @x1991/toggle-cli",
+    "test:mcp": "npm test -w @x1991/toggle-mcp",
+    "test:web": "npm test -w @x1991/toggle-web",
+    "seed": "npm run seed -w @x1991/toggle-web"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

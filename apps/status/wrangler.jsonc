@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "x1991-status",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "DD_SITE": "datadoghq.com"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "STATUS_KV",
+      "id": "977ec34a145645b093845d994b6c3fad"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "routes": [
+    { "pattern": "status.x1991labs.com", "custom_domain": true }
+  ]
+}

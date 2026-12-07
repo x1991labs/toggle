@@ -1,0 +1,251 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "toggle-web",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "TOGGLE_ENVIRONMENT": "development",
+    "TOGGLE_AUTH": "clerk",
+    "RULESET_STORE": "kv",
+    "EMAIL_PROVIDER": "local"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://toggle:toggle@127.0.0.1:54329/toggle"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "TOGGLE_RULESETS",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "TOGGLE_SNAPSHOTS",
+      "bucket_name": "toggle-snapshots-dev"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "SDK_RATE_LIMITER",
+      "namespace_id": "1991101",
+      "simple": {
+        "limit": 600,
+        "period": 60
+      }
+    },
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1991102",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "env": {
+    "development": {
+      "vars": {
+        "TOGGLE_ENVIRONMENT": "development",
+        "TOGGLE_AUTH": "clerk",
+        "RULESET_STORE": "kv",
+        "EMAIL_PROVIDER": "local"
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "00000000000000000000000000000000",
+          "localConnectionString": "postgresql://toggle:toggle@127.0.0.1:54329/toggle"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "TOGGLE_RULESETS",
+          "id": "00000000000000000000000000000000"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "TOGGLE_SNAPSHOTS",
+          "bucket_name": "toggle-snapshots-dev"
+        }
+      ],
+      "triggers": {
+        "crons": [
+          "*/15 * * * *"
+        ]
+      },
+      "ratelimits": [
+        {
+          "name": "SDK_RATE_LIMITER",
+          "namespace_id": "1991101",
+          "simple": {
+            "limit": 600,
+            "period": 60
+          }
+        },
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1991102",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          }
+        }
+      ]
+    },
+    "staging": {
+      "name": "toggle-web-staging",
+      "vars": {
+        "TOGGLE_ENVIRONMENT": "staging",
+        "TOGGLE_AUTH": "clerk",
+        "RULESET_STORE": "kv",
+        "EMAIL_PROVIDER": "local",
+        "BILLING_PROVIDER": "none",
+        "TOGGLE_APP_URL": "https://staging.toggle.x1991labs.com"
+      },
+      "workers_dev": false,
+      "preview_urls": false,
+      "limits": {
+        "cpu_ms": 15000
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "00000000000000000000000000000000"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "TOGGLE_RULESETS",
+          "id": "00000000000000000000000000000000"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "TOGGLE_SNAPSHOTS",
+          "bucket_name": "toggle-snapshots-staging"
+        }
+      ],
+      "triggers": {
+        "crons": [
+          "*/15 * * * *"
+        ]
+      },
+      "ratelimits": [
+        {
+          "name": "SDK_RATE_LIMITER",
+          "namespace_id": "1991111",
+          "simple": {
+            "limit": 600,
+            "period": 60
+          }
+        },
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1991112",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          }
+        }
+      ]
+    },
+    "production": {
+      "name": "toggle-web",
+      "vars": {
+        "TOGGLE_ENVIRONMENT": "production",
+        "TOGGLE_AUTH": "clerk",
+        "RULESET_STORE": "kv",
+        "EMAIL_PROVIDER": "resend",
+        "TOGGLE_EMAIL_FROM": "Toggle <notifications@mail.x1991labs.com>",
+        "BILLING_PROVIDER": "stripe",
+        "TOGGLE_ALLOW_LIVE_BILLING": "1",
+        "STRIPE_PRICE_PRO": "price_1UjReFQp9HllFZ9NfAz9R4tJ",
+        "STRIPE_PRICE_TEAM": "price_1UjReFQp9HllFZ9Nh85BNKin",
+        // Metered Team evaluations on meter mtr_61Vt6WwVRJkiNBD9241Qp9HllFZ9NXIW (event toggle_evaluations):
+        // first 5,000,000 a period free, then $0.000002 each ($2 per million). See docs/billing.md.
+        "STRIPE_PRICE_TEAM_EVALUATIONS": "price_1UjiZgQp9HllFZ9Nh2M3q1T7",
+        "TOGGLE_APP_URL": "https://toggle.x1991labs.com",
+        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsudG9nZ2xlLngxOTkxbGFicy5jb20k",
+        "TOGGLE_PUBLIC_REGISTRATION": "1",
+        "TOGGLE_SDK_DELIVERY": "1",
+        "POSTHOG_HOST": "https://us.i.posthog.com",
+        "NEXT_PUBLIC_POSTHOG_KEY": "phc_natANdmjmjwsThJWQjh8p4YrkyR4EEGsYCuyT9SokQKX",
+        "NEXT_PUBLIC_POSTHOG_UI_HOST": "https://us.posthog.com",
+        "DD_SITE": "datadoghq.com"
+      },
+      "workers_dev": false,
+      "preview_urls": false,
+      "limits": {
+        "cpu_ms": 15000
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "31951899fc2b4082a45a07d55d827bed"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "TOGGLE_RULESETS",
+          "id": "6ec98eb37fbe4ea4b281fbfb7b8741a0"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "TOGGLE_SNAPSHOTS",
+          "bucket_name": "toggle-snapshots"
+        }
+      ],
+      "triggers": {
+        "crons": [
+          "*/15 * * * *"
+        ]
+      },
+      "ratelimits": [
+        {
+          "name": "SDK_RATE_LIMITER",
+          "namespace_id": "1991101",
+          "simple": {
+            "limit": 600,
+            "period": 60
+          }
+        },
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "1991102",
+          "simple": {
+            "limit": 30,
+            "period": 60
+          }
+        }
+      ],
+      "routes": [
+        {
+          "pattern": "toggle.x1991labs.com",
+          "custom_domain": true
+        }
+      ]
+    }
+  }
+}

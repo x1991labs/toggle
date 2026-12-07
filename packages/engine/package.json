@@ -1,0 +1,51 @@
+{
+  "name": "@x1991/toggle-engine",
+  "version": "0.2.1",
+  "description": "Deterministic MurmurHash3 feature flag and segment evaluation engine for Toggle.",
+  "keywords": [
+    "feature-flags",
+    "feature-toggles",
+    "flag-evaluation",
+    "rollout",
+    "percentage-rollout",
+    "segments",
+    "murmurhash3",
+    "deterministic",
+    "toggle"
+  ],
+  "license": "MIT",
+  "homepage": "https://toggle.x1991labs.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x1991labs/toggle.git",
+    "directory": "packages/engine"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^3.1.4"
+  }
+}

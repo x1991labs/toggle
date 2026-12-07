@@ -1,0 +1,126 @@
+/*
+ * x1991 Labs design tokens, as used by Toggle.
+ *
+ * Monochrome with one accent. Warm off-white in light mode, near-black in
+ * dark mode, ink for text and structure. The accent marks the main action
+ * and anything that is switched on, and nothing else. Green, red and amber
+ * keep their meaning (healthy, off or failing, needs attention).
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces: warm off-white */
+  --x-bg: #fbfaf7;
+  --x-surface: #f4f2ed;
+  --x-raised: #ffffff;
+  --x-sunken: #eeece6;
+  --x-overlay: rgb(26 25 23 / 0.32);
+
+  /* Lines */
+  --x-line: #e5e2da;
+  --x-line-strong: #d2cec4;
+
+  /* Text (fg-3 stays at or above 4.5:1 on every surface, sunken included) */
+  --x-fg: #1a1917;
+  --x-fg-2: #5f5c55;
+  --x-fg-3: #67635b;
+  --x-fg-inverse: #fbfaf7;
+
+  /* The accent: signal red, used sparingly (the main action, the mark, the
+     highlighted plan, the rollout bar). #DA322A keeps white text at 4.5:1. */
+  --x-accent: #da322a;
+  --x-accent-hover: #c22a23;
+  --x-accent-fg: #ffffff;
+  --x-accent-soft: rgb(218 50 42 / 0.08);
+  --x-wash: #f4f2ed;
+  --x-wash-line: #e5e2da;
+  --x-selected: rgb(26 25 23 / 0.07);
+
+  /* Meaning */
+  --x-ok: #2a7046;
+  --x-ok-soft: rgb(42 112 70 / 0.1);
+  --x-bad: #a12a23;
+  --x-bad-soft: rgb(161 42 35 / 0.08);
+  --x-warn: #875600;
+  --x-warn-soft: rgb(135 86 0 / 0.1);
+
+  /* Interaction */
+  --x-hover: rgb(26 25 23 / 0.045);
+  --x-active: rgb(26 25 23 / 0.08);
+  --x-focus: #1a1917;
+  --x-selection: rgb(218 50 42 / 0.16);
+
+  /* Code: a dark panel in both themes */
+  --x-code-bg: #1a1917;
+  --x-code-line: #2e2c28;
+  --x-code-fg: #ededeb;
+  --x-code-muted: #8f8b83;
+  --x-code-key: #c9c5bb;
+  --x-code-string: #ff8f84;
+
+  /* Shape and rhythm */
+  --x-radius-sm: 4px;
+  --x-radius: 7px;
+  --x-radius-lg: 10px;
+  --x-shadow-sheet: 0 1px 2px rgb(26 25 23 / 0.04);
+  --x-shadow-pop: 0 0 0 1px rgb(26 25 23 / 0.06), 0 10px 28px -8px rgb(26 25 23 / 0.2);
+  --x-ease: cubic-bezier(0.2, 0, 0, 1);
+  --x-fast: 90ms;
+  --x-base: 160ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces: near black */
+  --x-bg: #0b0b0c;
+  --x-surface: #121214;
+  --x-raised: #18181b;
+  --x-sunken: #070708;
+  --x-overlay: rgb(0 0 0 / 0.6);
+
+  --x-line: #242427;
+  --x-line-strong: #323236;
+
+  --x-fg: #ededeb;
+  --x-fg-2: #a3a39e;
+  --x-fg-3: #94948f;
+  --x-fg-inverse: #0b0b0c;
+
+  --x-accent: #f2564c;
+  --x-accent-hover: #ff6f66;
+  --x-accent-fg: #0b0b0c;
+  --x-accent-soft: rgb(242 86 76 / 0.14);
+  --x-wash: #121214;
+  --x-wash-line: #242427;
+  --x-selected: rgb(255 255 255 / 0.08);
+
+  --x-ok: #4cc38a;
+  --x-ok-soft: rgb(76 195 138 / 0.12);
+  --x-bad: #f2675f;
+  --x-bad-soft: rgb(242 103 95 / 0.13);
+  --x-warn: #e2a336;
+  --x-warn-soft: rgb(226 163 54 / 0.13);
+
+  --x-hover: rgb(255 255 255 / 0.05);
+  --x-active: rgb(255 255 255 / 0.09);
+  --x-focus: #ededeb;
+  --x-selection: rgb(242 86 76 / 0.28);
+
+  --x-code-bg: #121214;
+  --x-code-line: #26262a;
+  --x-code-fg: #ededeb;
+  --x-code-muted: #8a8a85;
+  --x-code-key: #c4c4bf;
+  --x-code-string: #ff8f84;
+
+  --x-shadow-sheet: none;
+  --x-shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.07), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --x-fast: 0ms;
+    --x-base: 0ms;
+  }
+}

@@ -1,0 +1,12 @@
+# Agents — Toggle
+
+Toggle is an x1991 Labs product (`toggle.x1991labs.com`), sharing only the `x1991` platform schema (identity mirror, organisations, billing customers, subscriptions, webhook idempotency, email outbox) and design tokens (`@x1991/ui`).
+
+## Non-negotiable rules
+
+- **Deterministic evaluation**: `@x1991/toggle-engine` must produce identical outputs in Node, Cloudflare Workers, and the browser for the same ruleset and context. Pinned MurmurHash3 vectors in `packages/engine/tests/` must never drift.
+- **No PII in telemetry**: `/api/v1/sdk/telemetry` and `@x1991/toggle-sdk` only ever aggregate `(flagKey, variationKey, count)`. Never transmit or store targeting keys or user attributes in telemetry.
+- **Client SDK key isolation**: `client` SDK keys must NEVER receive flags where `client_side_available = false`. Filtering happens at compile/publish time and at delivery time.
+- **Release gates (`apps/web/src/server/gates.ts`)**: `TOGGLE_PUBLIC_REGISTRATION`, `TOGGLE_SDK_DELIVERY`, and `TOGGLE_ALLOW_LIVE_BILLING` all require the exact value `1` to open. In strict production all default closed; `TOGGLE_ALLOW_LIVE_BILLING` is closed everywhere unless explicitly `1`.
+- **Cloudflare Workers compatibility**: no native addons in production runtime, no module-global DB pools on Workers (`withRequestScope` per request), and keep `@electric-sql/pglite` behind a dynamic runtime specifier.
+- **Design**: monochrome with one accent. Warm off-white and ink in light mode, near-black in dark mode. Signal red (`--x-accent`, #DA322A) only for the main action, the logo's knob, switch knobs when on (on an ink track), the highlighted plan and the current rollout step. The landing page follows the usual dev-tool shape: short hero (the logo's switch stretched into a rollout track whose position writes the headline, "Turn it on for 10% of users.", and drives the live demo below it) with the install command, live product demo, runtimes, a dark code band with facts that are true by construction, a bento of real product UI, pricing, FAQ, closing CTA, column footer. Every number or claim on it must be checkable in the code or docs; no logos, testimonials or usage figures we don't have. Danger red (`--x-bad`) is darker and reserved for failure and destructive actions; green/amber only for state. Familjen Grotesk for all text, Geist Mono only for code and flag keys. Copy is plain and human: no slogans, no "it's not X, it's Y", no hype. No purple/violet, gradients, emoji, or unverified marketing claims; tokens live in `packages/ui/src/tokens.css`.

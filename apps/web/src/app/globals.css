@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+@import '@x1991/ui/tokens.css';
+
+@source '../../../../packages/ui/src';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-bg: var(--x-bg);
+  --color-surface: var(--x-surface);
+  --color-raised: var(--x-raised);
+  --color-sunken: var(--x-sunken);
+  --color-line: var(--x-line);
+  --color-line-strong: var(--x-line-strong);
+  --color-fg: var(--x-fg);
+  --color-fg-2: var(--x-fg-2);
+  --color-fg-3: var(--x-fg-3);
+  --color-fg-inverse: var(--x-fg-inverse);
+  --color-ok: var(--x-ok);
+  --color-ok-soft: var(--x-ok-soft);
+  --color-bad: var(--x-bad);
+  --color-bad-soft: var(--x-bad-soft);
+  --color-warn: var(--x-warn);
+  --color-warn-soft: var(--x-warn-soft);
+  --color-hover: var(--x-hover);
+  --color-active: var(--x-active);
+  --color-selected: var(--x-selected);
+  --color-accent: var(--x-accent);
+  --color-accent-hover: var(--x-accent-hover);
+  --color-accent-fg: var(--x-accent-fg);
+  --color-accent-soft: var(--x-accent-soft);
+  --color-code-bg: var(--x-code-bg);
+  --color-code-line: var(--x-code-line);
+  --color-code-fg: var(--x-code-fg);
+  --color-code-muted: var(--x-code-muted);
+  --color-code-string: var(--x-code-string);
+  --color-code-key: var(--x-code-key);
+  --color-wash: var(--x-wash);
+  --color-wash-line: var(--x-wash-line);
+
+  /* The type scale. Use these names; do not add arbitrary px sizes. */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+  --text-6xl: 76px;
+  --text-2xs--line-height: inherit;
+  --text-xs--line-height: inherit;
+  --text-sm--line-height: inherit;
+  --text-base--line-height: inherit;
+  --text-md--line-height: inherit;
+  --text-lg--line-height: inherit;
+  --text-xl--line-height: inherit;
+  --text-2xl--line-height: inherit;
+  --text-3xl--line-height: inherit;
+  --text-4xl--line-height: inherit;
+  --text-5xl--line-height: inherit;
+  --text-6xl--line-height: inherit;
+
+  --font-sans: var(--font-familjen), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-familjen), -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --x-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none' stroke='%238e8a81' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3.75 5 6.75l3-3'/%3E%3C/svg%3E");
+  }
+
+  html {
+    background: var(--x-bg);
+    color: var(--x-fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--x-line-strong) transparent;
+  }
+
+  :where(a, button, input, select, [role='tab'], [role='button']):where(.h-6, .h-7) {
+    min-height: 24px;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--x-selection);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--x-focus);
+    outline-offset: 1.5px;
+    border-radius: var(--x-radius-sm);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+
+  /* Marketing pages: same tokens and button shapes as the workspace. */
+  .site-wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  /* A full-width tinted band: one per page at most. */
+  .site-band {
+    background: var(--x-bg);
+    border-block: 1px solid var(--x-line);
+    color-scheme: dark;
+  }
+  .site-sheet {
+    background: var(--x-raised);
+    border: 1px solid var(--x-line);
+    border-radius: var(--x-radius-lg);
+    box-shadow: var(--x-shadow-sheet);
+  }
+  .site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    border-radius: var(--x-radius);
+    border: 1px solid transparent;
+    font-weight: 500;
+    line-height: 1;
+    user-select: none;
+    transition:
+      background-color var(--x-fast) var(--x-ease),
+      border-color var(--x-fast) var(--x-ease);
+  }
+  .site-btn-primary {
+    background: var(--x-accent);
+    border-color: var(--x-accent);
+    color: var(--x-accent-fg);
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18);
+  }
+  .site-btn:active {
+    transform: translateY(0.5px);
+  }
+  .site-btn-primary:hover {
+    background: var(--x-accent-hover);
+    border-color: var(--x-accent-hover);
+  }
+  .site-btn-secondary {
+    background: var(--x-raised);
+    border-color: var(--x-line-strong);
+    color: var(--x-fg);
+  }
+  .site-btn-secondary:hover {
+    background: var(--x-surface);
+  }
+  .site-btn-sm {
+    height: 32px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .site-btn-lg {
+    height: 40px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .x-dialog[open] {
+    animation: x-pop var(--x-base) var(--x-ease);
+  }
+  .x-dialog::backdrop {
+    animation: x-fade var(--x-base) var(--x-ease);
+  }
+  .x-toast {
+    animation: x-rise var(--x-base) var(--x-ease);
+  }
+
+  .x-link {
+    text-decoration: underline;
+    text-decoration-color: var(--x-line-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--x-fast);
+  }
+  .x-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .x-select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    white-space: nowrap;
+    background-image: var(--x-chevron);
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    padding-right: 26px !important;
+  }
+
+  /* Headings never leave one word on the last line. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .x-prose {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--x-fg-2);
+  }
+  .x-prose > * + * {
+    margin-top: 1.1em;
+  }
+  .x-prose h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--x-fg);
+  }
+  .x-prose h2 {
+    margin-top: 2.2em;
+    padding-top: 1.4em;
+    border-top: 1px solid var(--x-line);
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    color: var(--x-fg);
+  }
+  .x-prose h3 {
+    margin-top: 1.8em;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--x-fg);
+  }
+  .x-prose strong {
+    color: var(--x-fg);
+    font-weight: 600;
+  }
+  .x-prose a {
+    color: var(--x-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--x-line-strong);
+    text-underline-offset: 3px;
+  }
+  .x-prose ul,
+  .x-prose ol {
+    padding-left: 1.3em;
+  }
+  .x-prose ul {
+    list-style: disc;
+  }
+  .x-prose ol {
+    list-style: decimal;
+  }
+  .x-prose :not(pre) > code {
+    overflow-wrap: anywhere;
+    font-size: 0.88em;
+    padding: 0.12em 0.36em;
+    border: 1px solid var(--x-line);
+    border-radius: 4px;
+    background: var(--x-surface);
+    color: var(--x-fg);
+  }
+  .x-prose pre {
+    overflow-x: auto;
+    padding: 16px 18px;
+    border: 1px solid var(--x-code-line);
+    border-radius: var(--x-radius-lg);
+    background: var(--x-code-bg);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--x-code-fg);
+  }
+  .x-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  /* Wide tables scroll inside themselves on phones instead of widening the page. */
+  @media (max-width: 640px) {
+    .x-prose table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+  .x-prose th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--x-fg);
+    border-bottom: 1px solid var(--x-line-strong);
+    padding: 6px 12px 6px 0;
+  }
+  .x-prose td {
+    border-bottom: 1px solid var(--x-line);
+    padding: 7px 12px 7px 0;
+    vertical-align: top;
+  }
+  .x-prose blockquote {
+    border-left: 2px solid var(--x-line-strong);
+    padding-left: 14px;
+    color: var(--x-fg-2);
+  }
+}
+
+@keyframes x-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+}
+@keyframes x-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes x-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
