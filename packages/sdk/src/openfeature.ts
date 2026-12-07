@@ -16,7 +16,12 @@ export interface OpenFeatureResolutionDetails<T> {
   value: T;
   variant?: string;
   reason?: string;
-  errorCode?: OpenFeatureErrorCode;
+  /**
+   * One of {@link OpenFeatureErrorCode}. Typed loosely because OpenFeature SDKs declare error
+   * codes as a TypeScript enum, which a plain string type can never be assigned to.
+   */
+  // biome-ignore lint/suspicious/noExplicitAny: must fit OpenFeature's ErrorCode enum without importing it
+  errorCode?: any;
   errorMessage?: string;
   flagMetadata?: Record<string, string | number | boolean>;
 }
@@ -29,26 +34,28 @@ export interface ProviderEventDetails {
   message?: string;
 }
 
-type ProviderEventHandler = (details?: ProviderEventDetails) => void | Promise<void>;
+type ProviderEventHandler<D = ProviderEventDetails> = (details?: D) => unknown;
 
 /**
  * Minimal event emitter with the shape OpenFeature SDKs read from `provider.events`
  * (`addHandler` / `removeHandler`). Avoids a hard dependency on `@openfeature/*`.
+ * Handlers are generic over their details type so OpenFeature's own `EventHandler`
+ * type fits; this emitter always calls them with a {@link ProviderEventDetails}.
  */
 export class ToggleProviderEvents {
-  private readonly handlers = new Map<string, Set<ProviderEventHandler>>();
+  private readonly handlers = new Map<string, Set<ProviderEventHandler<never>>>();
 
-  addHandler(eventType: string, handler: ProviderEventHandler): void {
+  addHandler<D = ProviderEventDetails>(eventType: string, handler: ProviderEventHandler<D>): void {
     let set = this.handlers.get(eventType);
     if (!set) {
       set = new Set();
       this.handlers.set(eventType, set);
     }
-    set.add(handler);
+    set.add(handler as ProviderEventHandler<never>);
   }
 
-  removeHandler(eventType: string, handler: ProviderEventHandler): void {
-    this.handlers.get(eventType)?.delete(handler);
+  removeHandler<D = ProviderEventDetails>(eventType: string, handler: ProviderEventHandler<D>): void {
+    this.handlers.get(eventType)?.delete(handler as ProviderEventHandler<never>);
   }
 
   removeAllHandlers(eventType?: string): void {
@@ -56,8 +63,8 @@ export class ToggleProviderEvents {
     else this.handlers.clear();
   }
 
-  getHandlers(eventType: string): ProviderEventHandler[] {
-    return Array.from(this.handlers.get(eventType) ?? []);
+  getHandlers<D = ProviderEventDetails>(eventType: string): ProviderEventHandler<D>[] {
+    return Array.from(this.handlers.get(eventType) ?? []) as ProviderEventHandler<D>[];
   }
 
   setLogger(): this {
@@ -184,10 +191,11 @@ export class ToggleOpenFeatureProvider {
 
     if (isErrorDetail(detail)) {
       const code = detail.errorCode ?? detail.reason;
+      const errorCode: OpenFeatureErrorCode = ERROR_CODE_MAP[code] ?? 'GENERAL';
       return {
         value: defaultValue,
         reason: 'ERROR',
-        errorCode: ERROR_CODE_MAP[code] ?? 'GENERAL',
+        errorCode,
         errorMessage: code,
         flagMetadata,
       };
@@ -200,35 +208,35 @@ export class ToggleOpenFeatureProvider {
     };
   }
 
-  resolveBooleanEvaluation(
+  async resolveBooleanEvaluation(
     flagKey: string,
     defaultValue: boolean,
     context?: OpenFeatureEvaluationContext,
-  ): OpenFeatureResolutionDetails<boolean> {
+  ): Promise<OpenFeatureResolutionDetails<boolean>> {
     return this.resolve(flagKey, defaultValue, context);
   }
 
-  resolveStringEvaluation(
+  async resolveStringEvaluation(
     flagKey: string,
     defaultValue: string,
     context?: OpenFeatureEvaluationContext,
-  ): OpenFeatureResolutionDetails<string> {
+  ): Promise<OpenFeatureResolutionDetails<string>> {
     return this.resolve(flagKey, defaultValue, context);
   }
 
-  resolveNumberEvaluation(
+  async resolveNumberEvaluation(
     flagKey: string,
     defaultValue: number,
     context?: OpenFeatureEvaluationContext,
-  ): OpenFeatureResolutionDetails<number> {
+  ): Promise<OpenFeatureResolutionDetails<number>> {
     return this.resolve(flagKey, defaultValue, context);
   }
 
-  resolveObjectEvaluation<T extends JsonValue>(
+  async resolveObjectEvaluation<T extends JsonValue>(
     flagKey: string,
     defaultValue: T,
     context?: OpenFeatureEvaluationContext,
-  ): OpenFeatureResolutionDetails<T> {
+  ): Promise<OpenFeatureResolutionDetails<T>> {
     return this.resolve(flagKey, defaultValue, context);
   }
 }

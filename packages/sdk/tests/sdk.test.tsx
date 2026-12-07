@@ -239,17 +239,17 @@ describe('ToggleOpenFeatureProvider & React hooks', () => {
     const provider = new ToggleOpenFeatureProvider(client);
     await provider.initialize();
 
-    expect(provider.resolveBooleanEvaluation('new-nav', false, { targetingKey: 'u1' })).toMatchObject({
+    expect(await provider.resolveBooleanEvaluation('new-nav', false, { targetingKey: 'u1' })).toMatchObject({
       value: true,
       variant: 'on',
       reason: 'STATIC',
     });
-    expect(provider.resolveNumberEvaluation('max-retries', 0, { targetingKey: 'u1' }).value).toBe(5);
-    expect(provider.resolveObjectEvaluation('ui-config', { layout: 'full' }, { targetingKey: 'u1' }).value).toEqual({
+    expect((await provider.resolveNumberEvaluation('max-retries', 0, { targetingKey: 'u1' })).value).toBe(5);
+    expect((await provider.resolveObjectEvaluation('ui-config', { layout: 'full' }, { targetingKey: 'u1' })).value).toEqual({
       layout: 'compact',
       density: 1,
     });
-    expect(provider.resolveStringEvaluation('missing-flag', 'default-str', { targetingKey: 'u1' })).toMatchObject({
+    expect(await provider.resolveStringEvaluation('missing-flag', 'default-str', { targetingKey: 'u1' })).toMatchObject({
       value: 'default-str',
       reason: 'ERROR',
       errorCode: 'FLAG_NOT_FOUND',

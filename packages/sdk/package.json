@@ -1,6 +1,6 @@
 {
   "name": "@x1991/toggle-sdk",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Official JavaScript, TypeScript, React, Next.js, and OpenFeature SDK for Toggle feature flags.",
   "keywords": [
     "feature-flags",
@@ -81,6 +81,7 @@
     }
   },
   "devDependencies": {
+    "@openfeature/server-sdk": "^1.23.0",
     "@types/react": "^19.0.0",
     "react": "^19.3.1",
     "typescript": "~5.9.3",

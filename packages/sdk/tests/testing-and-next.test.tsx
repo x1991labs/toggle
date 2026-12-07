@@ -52,7 +52,7 @@ describe('createTestClient', () => {
     expect(client.allFlags().checkout).toMatchObject({ reason: 'RULE_MATCH' });
     const provider = new ToggleOpenFeatureProvider(client);
     await provider.initialize();
-    expect(provider.resolveStringEvaluation('checkout', 'control')).toMatchObject({
+    expect(await provider.resolveStringEvaluation('checkout', 'control')).toMatchObject({
       value: 'treatment',
       variant: 'treatment-b',
       reason: 'SPLIT',

@@ -40,30 +40,30 @@ describe('ToggleOpenFeatureProvider reasons', () => {
     const provider = new ToggleOpenFeatureProvider(createToggleClient({ bootstrap: reasonsRuleset(), telemetry: false }));
     await provider.initialize();
     const ctx = { targetingKey: 'u1', plan: 'pro' };
-    const reason = (key: string) => provider.resolveBooleanEvaluation(key, false, ctx).reason;
+    const reason = async (key: string) => (await provider.resolveBooleanEvaluation(key, false, ctx)).reason;
 
-    expect(reason('static-flag')).toBe('STATIC');
-    expect(reason('default-flag')).toBe('DEFAULT');
-    expect(reason('split-flag')).toBe('SPLIT');
-    expect(reason('rule-split-flag')).toBe('SPLIT');
-    expect(reason('rule-fixed-flag')).toBe('TARGETING_MATCH');
-    expect(reason('target-flag')).toBe('TARGETING_MATCH');
+    expect(await reason('static-flag')).toBe('STATIC');
+    expect(await reason('default-flag')).toBe('DEFAULT');
+    expect(await reason('split-flag')).toBe('SPLIT');
+    expect(await reason('rule-split-flag')).toBe('SPLIT');
+    expect(await reason('rule-fixed-flag')).toBe('TARGETING_MATCH');
+    expect(await reason('target-flag')).toBe('TARGETING_MATCH');
     await provider.onClose();
   });
 
   it('maps Toggle error codes to OpenFeature error codes', async () => {
     const provider = new ToggleOpenFeatureProvider(createToggleClient({ bootstrap: reasonsRuleset(), telemetry: false }));
     await provider.initialize();
-    expect(provider.resolveBooleanEvaluation('nope', false).errorCode).toBe('FLAG_NOT_FOUND');
-    expect(provider.resolveStringEvaluation('static-flag', 'x')).toMatchObject({
+    expect((await provider.resolveBooleanEvaluation('nope', false)).errorCode).toBe('FLAG_NOT_FOUND');
+    expect(await provider.resolveStringEvaluation('static-flag', 'x')).toMatchObject({
       value: 'x',
       reason: 'ERROR',
       errorCode: 'TYPE_MISMATCH',
     });
-    expect(provider.resolveBooleanEvaluation('broken-flag', false).errorCode).toBe('GENERAL');
+    expect((await provider.resolveBooleanEvaluation('broken-flag', false)).errorCode).toBe('GENERAL');
 
     const notReady = new ToggleOpenFeatureProvider(createToggleClient({ telemetry: false }));
-    expect(notReady.resolveBooleanEvaluation('static-flag', true)).toMatchObject({
+    expect(await notReady.resolveBooleanEvaluation('static-flag', true)).toMatchObject({
       value: true,
       reason: 'ERROR',
       errorCode: 'PROVIDER_NOT_READY',
@@ -81,12 +81,12 @@ describe('ToggleOpenFeatureProvider rollouts by attribute', () => {
     });
     const provider = new ToggleOpenFeatureProvider(createToggleClient({ bootstrap: rs, telemetry: false }));
     await provider.initialize();
-    expect(provider.resolveBooleanEvaluation('org-rollout', true, { targetingKey: 'u1' })).toMatchObject({
+    expect(await provider.resolveBooleanEvaluation('org-rollout', true, { targetingKey: 'u1' })).toMatchObject({
       value: false,
       variant: 'off',
       reason: 'DEFAULT',
     });
-    expect(provider.resolveBooleanEvaluation('org-rollout', false, { targetingKey: 'u1', orgId: 'acme' })).toMatchObject({
+    expect(await provider.resolveBooleanEvaluation('org-rollout', false, { targetingKey: 'u1', orgId: 'acme' })).toMatchObject({
       value: true,
       reason: 'SPLIT',
     });
