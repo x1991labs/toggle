@@ -12,7 +12,7 @@ const SECRET = 'tgl_srv_0123456789abcdef0123456789abcdef';
 describe('usage', () => {
   it('prints help and the version', async () => {
     expect((await cli(['--help'])).stdout).toContain('flags rollout');
-    expect((await cli(['--version'])).stdout).toBe('0.2.0');
+    expect((await cli(['--version'])).stdout).toBe('0.2.1');
     expect((await cli(['flags', 'on', '--help'])).stdout).toContain('Usage: toggle flags on <key> --env <env>');
   });
 

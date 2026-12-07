@@ -8,7 +8,7 @@ describe('package metadata', () => {
     const pkg = read('package.json');
     expect(pkg.sideEffects).toBe(false);
     expect(pkg.engines).toEqual({ node: '>=20' });
-    expect(pkg.version).toBe('0.2.1');
+    expect(pkg.version).toBe('0.2.2');
   });
 
   it('exports every entry point with types', () => {

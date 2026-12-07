@@ -1,6 +1,6 @@
 {
   "name": "@x1991/toggle-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Model Context Protocol server for Toggle feature flags, so coding agents can list, create, roll out and archive flags.",
   "keywords": [
     "mcp",

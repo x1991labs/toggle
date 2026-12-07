@@ -1,6 +1,6 @@
 {
   "name": "@x1991/toggle-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Command-line tool for Toggle feature flags: sign in, manage flags, write SDK keys to env files and generate flag types.",
   "keywords": [
     "feature-flags",
