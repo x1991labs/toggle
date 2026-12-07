@@ -1,19 +1,53 @@
 # Toggle
 
-**Ship when you're ready.**
+Toggle is an open-source feature flag service for small teams and solo developers. You turn features on and off, roll them out to a percentage of users and kill them when they misbehave, without a redeploy. Your app downloads the flag rules once and checks every flag in memory, so a flag check makes no network call and user data stays in your process. SDKs for JavaScript and TypeScript (Node, Cloudflare Workers, browsers, React, Next.js, OpenFeature) and Python.
 
-Edge-first feature flags and progressive rollouts for independent developers and small engineering teams. An x1991 Labs product (`toggle.x1991labs.com`).
+Hosted at [toggle.x1991labs.com](https://toggle.x1991labs.com), or [run it yourself](docs/self-hosting.md).
 
-## Architecture
+## Quick start
 
-Toggle separates **control-plane edits** from **runtime flag evaluation**:
+```bash
+npx -y @x1991/toggle-cli login
+npx -y @x1991/toggle-cli flags create new-onboarding --name "New onboarding"
+npx -y @x1991/toggle-cli keys create --env development --kind server --write .env.local
+npm install @x1991/toggle-sdk
+```
 
-1. **Deterministic Evaluation Engine (`packages/engine`, `@x1991/toggle-engine`)** — zero-dependency TypeScript engine implementing pinned MurmurHash3-x86-32 percentage bucketing, prerequisite chains with cycle detection, segment targeting, semantic version comparisons, canonical SHA-256 ETags, and per-environment Ed25519 ruleset signing.
-2. **SDK (`packages/sdk`, `@x1991/toggle-sdk`)** — local evaluation in Node, Cloudflare Workers, and browsers with ETag/`304` conditional caching, optional SSE streaming (`/api/v1/sdk/stream`), React 19 hooks (`@x1991/toggle-sdk/react`), an OpenFeature provider (`@x1991/toggle-sdk/openfeature`), Next.js helpers (`@x1991/toggle-sdk/next`), a test client (`@x1991/toggle-sdk/testing`), and privacy-safe counts-only telemetry.
-3. **CLI (`packages/cli`, `@x1991/toggle-cli`) and MCP server (`packages/mcp`, `@x1991/toggle-mcp`)** — the `toggle` command and a Model Context Protocol server, so people and coding agents can sign in, manage and roll out flags, write SDK keys into env files without printing them, and generate flag types.
-4. **Hosted Control Plane & Edge Delivery (`apps/web`, Next.js 16 + Cloudflare Workers via OpenNext)** — Clerk organizations + `x1991` shared platform schema, isolated `toggle` product schema on Supabase PostgreSQL (or PGlite in-process in dev/test), Cloudflare KV/R2 ruleset cache, Stripe billing (test mode only unless gated), and Resend notifications.
+```ts
+import { createToggleClient } from '@x1991/toggle-sdk';
 
-## Quick start (local, zero credentials)
+const toggle = createToggleClient({ sdkKey: process.env.TOGGLE_SDK_KEY });
+await toggle.ready();
+
+if (toggle.bool('new-onboarding', false, { key: 'user_123' })) {
+  // new code path
+}
+```
+
+Turn it on with `npx -y @x1991/toggle-cli flags on new-onboarding --env development`. The full walkthrough is in the [quickstart](docs/quickstart.md). Using a coding agent? Point it at [toggle.x1991labs.com/setup.md](https://toggle.x1991labs.com/setup.md).
+
+## Learn more
+
+- [Documentation](https://toggle.x1991labs.com/docs): SDKs, CLI, REST API, MCP server, rollouts, approvals, webhooks.
+- [Guides](https://toggle.x1991labs.com/guides): worked examples for Next.js, Cloudflare Workers, React, Python, percentage rollouts, kill switches and removing old flags.
+- [Comparisons](https://toggle.x1991labs.com/compare): how Toggle differs from other flag services, and when another one fits better.
+- [Interactive sandbox](https://toggle.x1991labs.com/demo): try targeting and rollouts in the browser, no account needed.
+
+## What's in this repository
+
+| Path | Package | What it is |
+| --- | --- | --- |
+| `packages/engine` | `@x1991/toggle-engine` | The evaluation engine: targeting, segments, prerequisites, deterministic percentage bucketing, signed rulesets. No dependencies. |
+| `packages/sdk` | `@x1991/toggle-sdk` | JavaScript SDK with React hooks, Next.js helpers, an OpenFeature provider and a test client. |
+| `sdks/python` | `toggle-sdk` (PyPI) | Python SDK. |
+| `packages/cli` | `@x1991/toggle-cli` | The `toggle` command. |
+| `packages/mcp` | `@x1991/toggle-mcp` | MCP server for coding agents. |
+| `apps/web` | | The dashboard, API and ruleset delivery (Next.js 16 on Cloudflare Workers via OpenNext). |
+| `docs`, `guides` | | The Markdown behind the site's docs and guides. |
+
+## Develop locally
+
+No credentials needed:
 
 ```bash
 npm install
@@ -21,16 +55,10 @@ npm test
 npm run dev
 ```
 
-Open `http://localhost:3000`:
-- `/` — Marketing overview
-- `/demo` — Interactive browser sandbox (client-side engine, demo data)
-- `/docs` — Documentation
-- `/pricing` — Plans and prices
-- `/sign-in` — Local development identity switcher (refused in strict production)
-- `/app` — Self-serve workspace (auto-provisions starter project, environments, SDK keys, and flag)
+Then open `http://localhost:3000`. `/sign-in` gives you a local identity switcher and `/app` provisions a starter project with environments, SDK keys and a flag.
 
 ## Licence
 
-Toggle is open source. The hosted app and its server code (`apps/`, `packages/ui`) are licensed under the [GNU Affero General Public License v3.0](LICENSE): you can run, change and share it, and if you run a changed version as a service for others, you share your changes under the same licence. The engine, SDKs, CLI and MCP server (`packages/engine`, `packages/sdk`, `packages/cli`, `packages/mcp`, `sdks/python`) are MIT-licensed, so you can use them in any project, open or closed.
+The hosted app and its server code (`apps/`, `packages/ui`) are licensed under the [GNU Affero General Public License v3.0](LICENSE): you can run, change and share it, and if you run a changed version as a service for others, you share your changes under the same licence. The engine, SDKs, CLI and MCP server (`packages/engine`, `packages/sdk`, `packages/cli`, `packages/mcp`, `sdks/python`) are MIT-licensed, so you can use them in any project, open or closed.
 
-Copyright (c) 2026 x1991 Labs, LLC. The hosted service runs at [toggle.x1991labs.com](https://toggle.x1991labs.com). See [docs/self-hosting.md](docs/self-hosting.md) to run it yourself.
+Copyright (c) 2026 x1991 Labs, LLC.

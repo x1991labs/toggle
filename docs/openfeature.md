@@ -29,7 +29,7 @@ const enabled = await client.getBooleanValue('checkout-v2', false, {
 });
 ```
 
-`targetingKey` becomes Toggle's `context.key`; every other attribute is passed to targeting rules.
+`targetingKey` becomes Toggle's `context.key`; every other attribute is passed to targeting rules. For setup choices and moving between providers, see [OpenFeature in Node.js with the Toggle provider](/guides/openfeature-provider-javascript).
 
 ## Initialization
 

@@ -35,7 +35,7 @@ defaults than fail, use `toggle.ready(timeout=5)`, which returns `ReadyResult(st
 raises.
 
 A context is a dict with a `key`, an optional `kind` (default `"user"`) and optional `attributes`. A
-plain string is shorthand for `{"key": "..."}`.
+plain string is shorthand for `{"key": "..."}`. [Feature flags in Python, FastAPI and Django](/guides/feature-flags-python) has fuller examples, including tests.
 
 ### Flask
 

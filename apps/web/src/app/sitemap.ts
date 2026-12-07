@@ -6,8 +6,8 @@ import { absoluteUrl, lastModifiedOfPage, listPublicPages } from '@/lib/seo';
 const AGENT_FILES: { path: string; sources: string[] }[] = [
   { path: '/setup.md', sources: ['src/app/setup.md', 'src/lib/agent-docs.ts'] },
   { path: '/SKILL.md', sources: ['src/app/SKILL.md', 'src/lib/agent-docs.ts'] },
-  { path: '/llms.txt', sources: ['src/app/llms.txt', 'src/lib/docs.ts', 'src/lib/compare.ts', '../../docs'] },
-  { path: '/llms-full.txt', sources: ['src/app/llms-full.txt', 'src/lib/agent-docs.ts', 'src/lib/agent-rules.ts', '../../docs'] },
+  { path: '/llms.txt', sources: ['src/app/llms.txt', 'src/lib/docs.ts', 'src/lib/compare.ts', '../../docs', '../../guides'] },
+  { path: '/llms-full.txt', sources: ['src/app/llms-full.txt', 'src/lib/agent-docs.ts', 'src/lib/agent-rules.ts', '../../docs', '../../guides'] },
 ];
 
 // Prerendered at build, so last-modified dates come from git history (or file times for new files).

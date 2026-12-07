@@ -3,6 +3,7 @@
  * never from literals here.
  */
 import type { DocPage } from './docs';
+import { guideSteps, type GuidePage } from './guides';
 import { formatCount, offerPrice, planFacts } from './plan-facts';
 import { absoluteUrl } from './seo';
 import { SITE } from './site';
@@ -102,13 +103,20 @@ export function breadcrumbJsonLd(crumbs: Crumb[]): JsonLd {
   };
 }
 
-export function techArticleJsonLd(page: DocPage, dateModified?: Date): JsonLd {
-  const url = absoluteUrl(`/docs/${page.slug}`);
+export interface ArticleInfo {
+  /** Path of the page, e.g. `/docs/quickstart` or `/guides/kill-switch`. */
+  path: string;
+  title: string;
+  description: string;
+}
+
+export function techArticleJsonLd(article: ArticleInfo, dateModified?: Date): JsonLd {
+  const url = absoluteUrl(article.path);
   return {
     '@type': 'TechArticle',
     '@id': `${url}#article`,
-    headline: page.title,
-    description: page.description,
+    headline: article.title,
+    description: article.description,
     url,
     mainEntityOfPage: url,
     inLanguage: 'en',
@@ -117,6 +125,27 @@ export function techArticleJsonLd(page: DocPage, dateModified?: Date): JsonLd {
     publisher: { '@id': ORGANIZATION_ID },
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': SOFTWARE_ID },
+  };
+}
+
+/** A HowTo for a guide that is a sequence of steps, or null for other guides. */
+export function guideHowToJsonLd(guide: GuidePage): JsonLd | null {
+  const steps = guideSteps(guide);
+  if (steps.length < 2) return null;
+  const url = absoluteUrl(`/guides/${guide.slug}`);
+  return {
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: guide.title,
+    description: guide.description,
+    url,
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text || s.name,
+      url: `${url}#${s.anchor}`,
+    })),
   };
 }
 
@@ -141,14 +170,31 @@ export function pricingJsonLd(): JsonLd {
 }
 
 export function docJsonLd(page: DocPage, dateModified?: Date): JsonLd {
+  const path = `/docs/${page.slug}`;
   return jsonLdGraph([
     organizationJsonLd(),
     websiteJsonLd(),
-    techArticleJsonLd(page, dateModified),
+    techArticleJsonLd({ path, title: page.title, description: page.description }, dateModified),
     breadcrumbJsonLd([
       { name: SITE.name, path: '/' },
       { name: 'Docs', path: '/docs' },
-      { name: page.title, path: `/docs/${page.slug}` },
+      { name: page.title, path },
+    ]),
+  ]);
+}
+
+export function guideJsonLd(guide: GuidePage, dateModified?: Date): JsonLd {
+  const path = `/guides/${guide.slug}`;
+  const howTo = guideHowToJsonLd(guide);
+  return jsonLdGraph([
+    organizationJsonLd(),
+    websiteJsonLd(),
+    techArticleJsonLd({ path, title: guide.title, description: guide.description }, dateModified),
+    ...(howTo ? [howTo] : []),
+    breadcrumbJsonLd([
+      { name: SITE.name, path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: guide.title, path },
     ]),
   ]);
 }

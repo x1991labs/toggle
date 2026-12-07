@@ -37,7 +37,7 @@ function CheckoutButton() {
 }
 ```
 
-Use a client key (`tgl_cli_...`) in the browser. It only receives flags marked as available to client SDKs.
+Use a client key (`tgl_cli_...`) in the browser. It only receives flags marked as available to client SDKs. The guide to [feature flags in React](/guides/feature-flags-react) explains what else those flags expose to the browser.
 
 ## ToggleProvider
 
@@ -71,6 +71,8 @@ const typo = useFlag('one-clik-checkout', false); // type error
 ```
 
 ## Next.js App Router
+
+For server components, route handlers and `proxy.ts` as well, see [feature flags in the Next.js App Router](/guides/feature-flags-nextjs-app-router).
 
 `@x1991/toggle-sdk/next` has two pieces:
 

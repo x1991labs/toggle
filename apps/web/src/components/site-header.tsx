@@ -180,6 +180,17 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
+    title: 'Guides',
+    links: [
+      { href: '/guides/feature-flags-nextjs-app-router', label: 'Next.js App Router' },
+      { href: '/guides/feature-flags-cloudflare-workers', label: 'Cloudflare Workers' },
+      { href: '/guides/percentage-rollout', label: 'Percentage rollouts' },
+      { href: '/guides/kill-switch', label: 'Kill switches' },
+      { href: '/guides/remove-old-feature-flags', label: 'Removing old flags' },
+      { href: '/guides', label: 'All guides' },
+    ],
+  },
+  {
     title: 'For agents',
     links: [
       { href: '/docs/ai-agents', label: 'Agent setup' },
@@ -211,7 +222,7 @@ const FOOTER_COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-bg">
-      <div className="site-wrap grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(5,minmax(0,1fr))]">
+      <div className="site-wrap grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(6,minmax(0,1fr))]">
         <div className="max-w-[28ch] space-y-3 sm:col-span-2 md:col-span-3 lg:col-span-1">
           <BrandMark />
           <p className="text-sm leading-relaxed text-fg-2">

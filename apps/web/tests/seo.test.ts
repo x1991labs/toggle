@@ -13,6 +13,8 @@ import { metadata as demoMetadata } from '@/app/demo/page';
 import { metadata as docsIndexMetadata } from '@/app/(site)/docs/page';
 import { generateMetadata as docMetadata } from '@/app/(site)/docs/[...slug]/page';
 import { metadata as compareIndexMetadata } from '@/app/(site)/compare/page';
+import { metadata as guidesIndexMetadata } from '@/app/(site)/guides/page';
+import { generateMetadata as guideMetadata } from '@/app/(site)/guides/[slug]/page';
 import { generateMetadata as compareMetadata, generateStaticParams as compareParams } from '@/app/(site)/compare/[slug]/page';
 import { generateStaticParams as ogParams } from '@/app/og/[...path]/route';
 import { GET as llmsGET } from '@/app/llms.txt/route';
@@ -38,6 +40,7 @@ const STATIC_METADATA: Record<string, Metadata> = {
   '/demo': demoMetadata,
   '/docs': docsIndexMetadata,
   '/compare': compareIndexMetadata,
+  '/guides': guidesIndexMetadata,
 };
 
 /** The metadata a public page actually exports, read from the page module. */
@@ -45,6 +48,8 @@ async function metadataForPath(p: string): Promise<Metadata> {
   if (STATIC_METADATA[p]) return STATIC_METADATA[p];
   const doc = p.match(/^\/docs\/(.+)$/);
   if (doc) return docMetadata({ params: Promise.resolve({ slug: doc[1]!.split('/') }) });
+  const guide = p.match(/^\/guides\/([^/]+)$/);
+  if (guide) return guideMetadata({ params: Promise.resolve({ slug: guide[1]! }) });
   const cmp = p.match(/^\/compare\/([^/]+)$/);
   if (cmp) return compareMetadata({ params: Promise.resolve({ slug: cmp[1]! }) });
   throw new Error(`No page module mapped for ${p}`);

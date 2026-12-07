@@ -8,6 +8,8 @@ order: 2.5
 
 A gradual rollout plan moves one flag's **everyone else** setting in one environment through a list of percentages on a schedule. You describe the ramp once, for example 1% now, 10% tomorrow at 09:00, 50% on Friday and 100% next Monday, and Toggle publishes each step when its time comes.
 
+For how bucketing keeps users in as the percentage rises, and what to watch while you ramp, see [how to do a percentage rollout](/guides/percentage-rollout).
+
 On the flag page, open **Everyone else** and choose **Plan a gradual rollout…**. Pick a preset or write your own steps; times are in your time zone. While a plan is active, a card at the top of the page shows where it is, when the next step goes live, and buttons to pause, resume or cancel it.
 
 ## What a step does

@@ -265,7 +265,7 @@ toggle.onFlagChange('new-nav', () => renderNav());
 ## Telemetry
 
 Telemetry sends only counts: flag key, variation key and how many times it was served. Targeting keys,
-emails and other context attributes never leave your process.
+emails and other context attributes never leave your process. [Feature flags without sending user data](/guides/feature-flags-without-sending-user-data) lists every request the SDK makes.
 
 - Counts are sent in batches of at most 500 entries.
 - If the server rejects a batch (a `4xx` other than `429`) it is dropped and reported once through `onError`.
@@ -317,7 +317,7 @@ export default {
 };
 ```
 
-Counts still buffered when an isolate is evicted are lost. Keep `streaming` off in Workers.
+Counts still buffered when an isolate is evicted are lost. Keep `streaming` off in Workers. The guide to [feature flags in Cloudflare Workers](/guides/feature-flags-cloudflare-workers) covers cold starts, KV and how fast changes arrive.
 
 ## Errors
 

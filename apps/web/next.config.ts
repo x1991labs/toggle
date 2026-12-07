@@ -20,7 +20,10 @@ const config: NextConfig = {
     staleTimes: { dynamic: 30 },
   },
   async rewrites() {
-    return [{ source: '/docs/:slug*.md', destination: '/docs/raw/:slug*.md' }];
+    return [
+      { source: '/docs/:slug*.md', destination: '/docs/raw/:slug*.md' },
+      { source: '/guides/:slug*.md', destination: '/guides/raw/:slug*.md' },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

@@ -140,4 +140,6 @@ Asked to "add a flag for the new checkout and roll it out to 10% in staging", an
 3. `set_flag_enabled` with `{"key": "new-checkout", "environment": "staging", "enabled": true}`
 4. `set_rollout` with `{"key": "new-checkout", "environment": "staging", "percent": 10}`
 
+[Feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents) walks through a whole session, from setup to cleanup.
+
 To remove a flag that is fully rolled out, an agent would call `find_flag_references` with `{"key": "old-header"}`, replace each check with the value the flag serves in production (`get_flag` shows it), delete the generated type, and call `archive_flag` only after the code without the flag is deployed. The CLI prints the same steps as a checklist: `npx -y @x1991/toggle-cli flags refs old-header --removal-plan --env production`.

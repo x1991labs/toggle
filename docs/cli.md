@@ -246,7 +246,7 @@ Recent changes from the audit log, newest first: when, who, and what changed. `-
 
 ### `toggle flags stale`
 
-Flags that look ready to remove from code: unchanged for 30 days (or `--days <n>`) and serving one variation everywhere, not evaluated recently, or marked temporary. Each comes with the reason.
+Flags that look ready to remove from code: unchanged for 30 days (or `--days <n>`) and serving one variation everywhere, not evaluated recently, or marked temporary. Each comes with the reason. [How to clean up old feature flags](/guides/remove-old-feature-flags) goes through the whole removal.
 
 ```text
 $ toggle flags stale --days 60

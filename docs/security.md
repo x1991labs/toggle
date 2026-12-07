@@ -10,7 +10,7 @@ Toggle is designed so runtime flag evaluation never exposes sensitive server fla
 
 - **Server vs. Client key isolation**: SDK keys are stored exclusively as SHA-256 hashes. `tgl_cli_...` keys are filtered both at compile time and delivery time so flags marked server-only never reach browsers.
 - **Signed rulesets**: Every ruleset is signed with an Ed25519 key that belongs to its environment, and SDKs can verify it with the environment's public key. See below.
-- **Zero-PII telemetry**: Evaluation rollups aggregate counts per `(environment, flag, variation, day)`. End-user context keys and attributes are evaluated strictly in memory and never logged in telemetry. SDK logs never include attribute values; the context key appears only when you turn on `debug`.
+- **Zero-PII telemetry**: Evaluation rollups aggregate counts per `(environment, flag, variation, day)`. End-user context keys and attributes are evaluated strictly in memory and never logged in telemetry. SDK logs never include attribute values; the context key appears only when you turn on `debug`. [Feature flags without sending user data](/guides/feature-flags-without-sending-user-data) lists every request the SDKs make.
 - **Protected environments**: Production environments can be locked so only workspace admins may toggle flags or edit targeting rules.
 - **Tenant isolation**: Every control-plane query scopes by active Clerk organization and verifies role rank before reading or mutating records.
 

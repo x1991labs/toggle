@@ -6,7 +6,7 @@ order: 9
 
 # AI agent setup
 
-Toggle is built so a coding agent can do the whole job: set up the SDK, put keys in your env file without ever seeing them, wrap changes in flags, roll them out and clean them up afterwards.
+Toggle is built so a coding agent can do the whole job: set up the SDK, put keys in your env file without ever seeing them, wrap changes in flags, roll them out and clean them up afterwards. [Feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents) shows a full session.
 
 ## Set up a project with one prompt
 
@@ -74,9 +74,10 @@ Edit the paths in the first bullet to match where your Toggle client lives.
 | `/SKILL.md` | `text/markdown` | Agent skill with day-to-day playbooks (also `/.well-known/skills/toggle/SKILL.md`) |
 | `/agents/toggle.md` | `text/markdown` | Repo rules for `AGENTS.md` / `CLAUDE.md` |
 | `/agents/toggle.mdc` | `text/markdown` | The same rules as a Cursor project rule |
-| `/llms.txt` | `text/plain` | Index of every agent file and doc page |
-| `/llms-full.txt` | `text/plain` | The setup guide, skill, repo rules and every doc page in one file |
+| `/llms.txt` | `text/plain` | Index of every agent file, doc page and guide |
+| `/llms-full.txt` | `text/plain` | The setup guide, skill, repo rules, every doc page and every guide in one file |
 | `/docs/<page>.md` | `text/markdown` | Any doc page as markdown |
+| `/guides/<page>.md` | `text/markdown` | Any guide as markdown |
 | `/api/v1/openapi.json` | `application/json` | OpenAPI 3.1 schema for the SDK and management APIs |
 | `/api/v1/sdk/verify` | `application/json` | Checks an SDK key and lists the flags it can see |
 

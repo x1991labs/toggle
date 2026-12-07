@@ -7,6 +7,7 @@
 import type { Metadata } from 'next';
 import { listCompetitors } from './compare';
 import { listDocPages } from './docs';
+import { guideTitle, listGuides } from './guides';
 import { lastModifiedOf } from './last-modified';
 import { planFacts } from './plan-facts';
 import { HOME_TITLE, SITE } from './site';
@@ -42,6 +43,7 @@ export function docTitle(title: string): string {
 
 export function listPublicPages(): PublicPage[] {
   const docs = listDocPages();
+  const guides = listGuides();
   const competitors = listCompetitors();
   const names = competitors.map((c) => c.name);
   const nameList = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
@@ -94,6 +96,27 @@ export function listPublicPages(): PublicPage[] {
         eyebrow: 'Docs',
         kind: 'article',
         sources: [d.sourcePath],
+      }),
+    ),
+    {
+      path: '/guides',
+      title: 'Feature flag guides with working code — Toggle',
+      description:
+        'Practical feature flag guides with working code: Cloudflare Workers, Next.js, React, Python, percentage rollouts, kill switches and cleaning up old flags.',
+      heading: 'Feature flag guides',
+      eyebrow: 'Guides',
+      kind: 'website',
+      sources: ['src/app/(site)/guides/page.tsx', ...guides.map((g) => g.sourcePath)],
+    },
+    ...guides.map(
+      (g): PublicPage => ({
+        path: `/guides/${g.slug}`,
+        title: guideTitle(g),
+        description: g.description,
+        heading: g.title,
+        eyebrow: 'Guide',
+        kind: 'article',
+        sources: [g.sourcePath],
       }),
     ),
     {
